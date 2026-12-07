@@ -1,0 +1,50 @@
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --settle: cubic-bezier(.2,.68,.2,1); }
+  html { scroll-behavior: smooth; }
+  .button, .material-tabs button, .style-dialog button { transition: background-color .23s ease, color .23s ease, border-color .23s ease; }
+  .site-nav a:not(.button)::after { transition: transform .25s var(--settle); }
+  .hero h1 { animation: rise-in .68s var(--settle) both; }
+  .hero-actions { animation: rise-in .62s .10s var(--settle) both; }
+  .hero-photo img { animation: photo-settle 1.05s var(--settle) both; }
+  .hero-photo::before { transform-origin: left; animation: frame-line .8s .14s var(--settle) both; }
+  .hero-caption { animation: rise-in .55s .15s var(--settle) both; }
+  @keyframes rise-in { from { opacity: .3; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes photo-settle { from { transform: scale(1.046); } to { transform: scale(1); } }
+  @keyframes frame-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .entrance-wait { opacity: 0; transform: translateY(15px); }
+  .entrance-wait:focus-within { opacity: 1; transform: none; }
+  .entrance-visible { animation: reveal-content .56s var(--settle) both; }
+  @keyframes reveal-content { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+  .materials-enhanced .material-info { animation: rise-in .36s var(--settle) both; }
+  .materials-enhanced .material-photo img { animation: material-in .43s var(--settle) both; }
+  @keyframes material-in { from { opacity: .45; transform: scale(1.023); } to { opacity: 1; transform: scale(1); } }
+
+  .style-photo img { transition: transform .55s var(--settle); }
+  .style-card a:focus-visible img { transform: scale(1.035); }
+  @media (hover: hover) { .style-card a:hover img { transform: scale(1.035); } }
+  .style-dialog[open], .quote-dialog[open] { animation: dialog-in .28s var(--settle) both; }
+  .style-dialog[open]::backdrop, .quote-dialog[open]::backdrop { animation: backdrop-in .21s ease-out both; }
+  @keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(.986); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  .faq-list summary::after { transition: transform .22s var(--settle); }
+  @supports selector(details::details-content) {
+    .faq-list details { interpolate-size: allow-keywords; }
+    .faq-list details::details-content { height: 0; overflow: hidden; transition: height .24s var(--settle), content-visibility .24s allow-discrete; }
+    .faq-list details[open]::details-content { height: auto; }
+  }
+  .form-status:is([data-state="success"],[data-state="error"]) { animation: rise-in .27s var(--settle) both; }
+  .quote-fields:not([hidden]) { animation: quote-step-in .27s var(--settle) both; }
+  .quote-steps li { transition: background-color .2s ease, border-color .2s ease; }
+  @keyframes quote-step-in { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 900px) {
+    .nav-enhanced .site-nav { transition: opacity .22s ease, transform .24s var(--settle), visibility .22s; }
+    .menu-icon i { transition: transform .22s var(--settle); }
+    .menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(3.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  }
+}
